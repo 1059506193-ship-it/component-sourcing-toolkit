@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpn-normalizer"
+version = "0.1.0"
+description = "Strip distributor packaging and compliance codes off manufacturer part numbers"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["bom", "electronics", "part-number", "mpn", "supply-chain", "eda"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business",
+]
+
+[project.urls]
+Homepage = "https://icdepo.com/"
+
+[tool.setuptools]
+packages = ["mpn_normalizer"]
