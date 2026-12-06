@@ -11,6 +11,7 @@ Small, practical files for engineers and purchasers who source electronic compon
 | `date-code-guide.md` | How to read date codes and what moisture exposure actually does to parts sitting in stock. |
 | `incoming-checklist.md` | What to check when a shipment arrives, and what a photo cannot tell you. |
 | `common-parts.csv` | 30 real part numbers with manufacturer, category, package and a few key parameters, as a format example. |
+| [`mpn-normalizer/`](mpn-normalizer/) | Python library + CLI that strips distributor packaging codes (`/NOPB`, `CT-ND`, `TR-ND`) off part numbers, so a BOM stops listing one chip as five. Stdlib only, MIT. |
 
 ## Why the BOM template matters
 
