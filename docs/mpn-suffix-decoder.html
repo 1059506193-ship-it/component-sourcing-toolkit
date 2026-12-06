@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading MPN suffixes: package, grade and packing</title>
+<meta name="description" content="Why two part numbers that differ by two letters are not interchangeable, and how to decode package, grade and packing suffixes before quoting a BOM line.">
+<style>body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2327;background:#fbfbfa}header{border-bottom:1px solid #e3e3e0;padding:22px 0}.wrap{max-width:760px;margin:0 auto;padding:0 22px}h1{font-size:25px;margin:0 0 6px}h2{font-size:18px;margin:30px 0 10px}p{margin:0 0 15px}a{color:#0b5cad}code{background:#f0f0ee;padding:1px 5px;border-radius:3px;font-size:14px}footer{border-top:1px solid #e3e3e0;margin-top:36px;padding:18px 0 36px;font-size:13px;color:#666}.back{font-size:14px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="back"><a href="index.html">&larr; Component Sourcing Notes</a></p>
+<h1>Reading MPN suffixes: package, grade and packing</h1>
+<p style="color:#666;font-size:14px;margin:0">Sourcing notes &middot; 6 December 2026</p>
+</div></header>
+<main><div class="wrap">
+
+<p>The base part number tells you what the silicon does. The suffix tells you what you are buying. Most quoting errors we see come from the suffix, not from the base number &mdash; a reel instead of a tube, a commercial grade instead of an industrial one, a different body size that will not fit the stencil.</p>
+
+<h2>1. Package and mounting</h2>
+<p>Suffix letters usually encode package type and mounting style. Take the LM358 family: <code>LM358P</code> is a plastic DIP, <code>LM358D</code> is SOIC-8, <code>LM358DR</code> is the same SOIC-8 on tape and reel. All three are the same die and none of them will substitute for another on a pick-and-place line.</p>
+<p>For microcontrollers the package is often the only difference between two otherwise identical parts: <code>ATMEGA328P-PU</code> (DIP-28), <code>ATMEGA328P-AU</code> (TQFP-32) and <code>ATMEGA328P-MU</code> (QFN-32) share a datasheet but not a footprint.</p>
+
+<h2>2. Grade and temperature range</h2>
+<p>Grade suffixes are where the money is. The same die is often sold in commercial (0&nbsp;to&nbsp;70&nbsp;&deg;C), industrial (&minus;40&nbsp;to&nbsp;85&nbsp;&deg;C) and automotive (&minus;40&nbsp;to&nbsp;125&nbsp;&deg;C) versions, screened and priced differently. A quote that swaps an industrial grade for a commercial one looks like a saving until the board is tested in an enclosure.</p>
+<p>Watch for manufacturer-specific grade codes too. An <code>I</code> or <code>Q</code> in the middle of a number does not always mean industrial; some families use a separate letter position or a completely different naming block. Read the ordering-information table on the datasheet rather than guessing from pattern.</p>
+
+<h2>3. Packing and reel size</h2>
+<p>Tape-and-reel suffixes matter for two reasons: reel quantity and reel dimensions. A 13-inch reel holding 5,000 pieces and a 7-inch reel holding 500 may share a suffix family but not a feeder. On a high-volume line the wrong reel size stops the machine; on a prototype order the wrong quantity just leaves stock behind.</p>
+<p>Some manufacturers append a lead-free or green-compliance code (<code>G4</code>, <code>E4</code>, <code>NOPB</code>) that is functionally identical to the non-suffixed part. Others use the same position for a genuine process change. Where the difference is only compliance marking, the parts are interchangeable; where it is a die revision, they are not, and the only way to know is the manufacturer's product change notice.</p>
+
+<h2>4. The same part, four ways</h2>
+<p>A single example shows how much sits in the suffix. For a common buck converter sold as <code>TPS5430DDA</code>: the base number sets the current and voltage rating, <code>DDA</code> sets the package (SOIC-8 PowerPAD), and a reel code added by the distributor sets the shipping form. Change the package and the thermal pad changes with it; change the grade and the guaranteed junction temperature changes.</p>
+
+<h2>5. A practical rule</h2>
+<p>When a customer sends a BOM, compare the suffix against the approved vendor list character by character before quoting, and flag any line where the suffix differs from what the customer previously bought. Nine times out of ten the customer will thank you, because the BOM was assembled by someone who copied the base number from a datasheet search.</p>
+
+<p style="margin-top:26px;padding-top:18px;border-top:1px solid #e3e3e0;font-size:14px;color:#444">MPN matching and suffix checks are a large part of what we do at <a href="https://icdepo.com">icdepo.com</a> &mdash; electronic component sourcing for OEMs, EMS companies and repair businesses.</p>
+
+</div></main>
+<footer><div class="wrap">Component Sourcing Notes &middot; Shenzhen Weimei World Electronics Co., Ltd.</div></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refurbished, pulled and counterfeit parts: telling them apart</title>
+<meta name="description" content="How refurbished and pulled components differ from counterfeits, how lots are graded, and the labelling rules that keep them out of a production BOM by accident.">
+<style>body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2327;background:#fbfbfa}header{border-bottom:1px solid #e3e3e0;padding:22px 0}.wrap{max-width:760px;margin:0 auto;padding:0 22px}h1{font-size:25px;margin:0 0 6px}h2{font-size:18px;margin:30px 0 10px}p{margin:0 0 15px}a{color:#0b5cad}code{background:#f0f0ee;padding:1px 5px;border-radius:3px;font-size:14px}footer{border-top:1px solid #e3e3e0;margin-top:36px;padding:18px 0 36px;font-size:13px;color:#666}.back{font-size:14px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="back"><a href="index.html">&larr; Component Sourcing Notes</a></p>
+<h1>Refurbished, pulled and counterfeit parts: telling them apart</h1>
+<p style="color:#666;font-size:14px;margin:0">Sourcing notes &middot; 6 December 2026</p>
+</div></header>
+<main><div class="wrap">
+
+<p>When a part is discontinued and the authorised channel is empty, the market fills the gap. Some of what fills it is legitimate: parts pulled from boards, parts from cancelled projects, parts that were re-marked and re-tested by a specialist. Some of it is counterfeit. The difference matters, and it is not visible from a photograph of the top marking.</p>
+
+<h2>Three categories, not two</h2>
+<p><strong>New and original.</strong> Factory sealed, traceable to the manufacturer or an authorised distributor, with a date code and lot that can be verified. This is what a production BOM should contain.</p>
+<p><strong>Refurbished or pulled.</strong> Real silicon, removed from a board or returned from a project, then cleaned, re-tinned where necessary, re-taped and re-tested. Functionally usable for many applications, but the part has been through a thermal cycle it was not designed for, and the marking may have been redone. It must be labelled as refurbished. It is not a drop-in for a safety-critical or long-life assembly without the customer's written agreement.</p>
+<p><strong>Counterfeit.</strong> Not the part it claims to be. Either a different die in the same package, a lower grade sold as a higher one, or a blank package laser-marked to look like an original. The failure mode is not always immediate &mdash; a re-marked commercial-grade part will pass a bench test at room temperature and fail at 85&nbsp;&deg;C.</p>
+
+<h2>What actually gets checked</h2>
+<p>Visual inspection alone does not settle it. The checks that carry weight are:</p>
+<ul>
+<li><strong>Marking consistency.</strong> Font, laser depth, logo proportions and country-of-origin format, compared against a known-good reference of the same date-code era. Suppliers change marking equipment, so compare within a period, not across ten years.</li>
+<li><strong>Package and lead finish.</strong> Solderability after a standard dip test. Oxidation pattern on pulled parts is usually uneven; new parts are uniform.</li>
+<li><strong>Electrical screening.</strong> Curve tracing on a sample, and where the part justifies it, a full parametric test or X-ray of the die and bond wires. Decapsulation is the only method that settles die identity with certainty.</li>
+<li><strong>Traceability.</strong> Who had the lot before you. A chain that starts at a broker with no paperwork is not traceability, whatever the label says.</li>
+</ul>
+
+<h2>The labelling rules we follow</h2>
+<p>Most damage from refurbished stock comes from ambiguity, not from the parts themselves. Four rules keep it clean:</p>
+<ol>
+<li>The outer packaging carries the condition in plain text: <code>REFURBISHED</code>, <code>PULLED</code> or <code>USED</code>. Not a code, not an abbreviation, not a note in the remarks field of an invoice.</li>
+<li>The date code on the label is the original manufacturing date code, when it is known, with the refurbishment date recorded separately. Overwriting the original date code is what turns a legitimate refurbished lot into something that looks counterfeit.</li>
+<li>Mixed-condition lots are never consolidated into one bag. If a shipment contains both new and refurbished parts, they ship as separate line items with separate labels.</li>
+<li>Any lot that fails screening is destroyed or returned, never downgraded and sold onwards. The market has enough questionable stock without adding to it.</li>
+</ul>
+
+<h2>What to ask before accepting a quote</h2>
+<p>For any discontinued part offered below market, four questions separate the sellers worth talking to from the rest: where did the lot come from, what is the condition code, can you provide the original date code and a photo of the actual reel or tray, and what happens if incoming inspection rejects it. A supplier who answers all four in writing is usually a supplier who knows what is in the box.</p>
+
+<p style="margin-top:26px;padding-top:18px;border-top:1px solid #e3e3e0;font-size:14px;color:#444">We source obsolete, allocated and hard-to-find components, and we label condition on every lot &mdash; new, refurbished or pulled. More at <a href="https://icdepo.com">icdepo.com</a>.</p>
+
+</div></main>
+<footer><div class="wrap">Component Sourcing Notes &middot; Shenzhen Weimei World Electronics Co., Ltd.</div></footer>
+</body>
+</html>

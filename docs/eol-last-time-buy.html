@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EOL and last-time-buy: a working checklist</title>
+<meta name="description" content="How to tell a real end-of-life notice from a distributor delisting, and how to size a last-time-buy quantity without over-buying.">
+<style>body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2327;background:#fbfbfa}header{border-bottom:1px solid #e3e3e0;padding:22px 0}.wrap{max-width:760px;margin:0 auto;padding:0 22px}h1{font-size:25px;margin:0 0 6px}h2{font-size:18px;margin:30px 0 10px}h3{font-size:16px;margin:22px 0 8px}p{margin:0 0 15px}a{color:#0b5cad}code{background:#f0f0ee;padding:1px 5px;border-radius:3px;font-size:14px}footer{border-top:1px solid #e3e3e0;margin-top:36px;padding:18px 0 36px;font-size:13px;color:#666}.back{font-size:14px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="back"><a href="index.html">&larr; Component Sourcing Notes</a></p>
+<h1>EOL and last-time-buy: a working checklist</h1>
+<p style="color:#666;font-size:14px;margin:0">Sourcing notes &middot; 6 December 2026</p>
+</div></header>
+<main><div class="wrap">
+
+<p>A customer sends over a BOM and one line comes back flagged &ldquo;EOL&rdquo;. That word covers at least four different situations, and they need different responses. Treating them the same is how a factory ends up with either a ten-year stock of a part nobody wants, or no stock of the part it actually needs.</p>
+
+<h2>Step 1: find out which kind of end-of-life it is</h2>
+<p>The first question is not &ldquo;how much can I buy&rdquo; but &ldquo;who said it is ending&rdquo;. A distributor marking a line as no longer stocked is not the same as the manufacturer issuing a discontinuation notice. Distributors prune their catalogue constantly for reasons that have nothing to do with the silicon.</p>
+<p>Look for the manufacturer's own document: a Product Change Notification, an End of Life notice, or a Last Time Buy notice. These normally carry a date, an affected orderable part number list, a replacement suggestion and a last-order date. If all you have is a distributor screen, keep digging.</p>
+
+<h2>Step 2: map the orderable part number, not the base part</h2>
+<p>Discontinuation notices are issued against orderable part numbers. <code>LM358</code> is a family; <code>LM358DR</code>, <code>LM358DRG4</code> and <code>LM358P</code> are three different lines with three different futures. It is common for a manufacturer to end the SOIC reel version while keeping the tube version, or to keep the automotive grade while dropping the commercial grade.</p>
+<p>Before anything else, confirm the exact suffix on the customer's approved vendor list and check that suffix against the notice, not against the family page.</p>
+
+<h2>Step 3: separate &ldquo;no longer made&rdquo; from &ldquo;hard to get right now&rdquo;</h2>
+<p>Allocation and discontinuation look identical from a purchase order that keeps getting pushed. Ask the manufacturer or the authorised channel for the current lead time and the reason for it. A part on allocation with a 40-week lead time is a scheduling problem; a part with a published last-order date is a lifetime problem. Mixing the two up leads to buying five years of stock to solve a six-month shortage.</p>
+
+<h2>Step 4: size the last-time-buy against real demand</h2>
+<p>The quantity to buy is not the annual usage. It is the usage over the remaining life of the product, minus what is already in the warehouse and in the pipeline, plus a scrap allowance. Three inputs usually decide it:</p>
+<ul>
+<li><strong>Remaining production volume.</strong> Get it from the customer in writing. Sales forecasts are optimistic by nature; production plans are not.</li>
+<li><strong>Attrition.</strong> Reel and tray losses, line fallout and service spares. For a mature board this is often 2&ndash;5 %, for a new one higher.</li>
+<li><strong>Service obligation.</strong> If the customer promises repairs for seven years after the last shipment, the LTB quantity has to cover that tail, not just production.</li>
+</ul>
+<p>A useful sanity check: divide the proposed LTB quantity by the monthly usage. If the answer is more than 36 months, you are probably storing someone else's problem.</p>
+
+<h2>Step 5: check storage before you commit</h2>
+<p>Parts that sit for years need somewhere to sit. Moisture-sensitive packages need dry storage and a documented bake before use. Parts with a tin-lead finish age differently from lead-free. Date-code restrictions from the customer's own quality system do not stop applying just because the parts were bought in bulk. Ask the customer whether incoming inspection will accept a date code from the LTB batch two years from now &mdash; many will not, which changes the whole calculation.</p>
+
+<h2>Step 6: qualify a replacement in parallel</h2>
+<p>Run the LTB order and the replacement qualification at the same time. If the replacement works, the LTB quantity can be cut back. If it does not, you still have parts. The alternative &mdash; wait for the replacement result and then try to buy &mdash; usually ends with the last-order date already passed.</p>
+<p>When comparing a candidate replacement, check more than the headline parameters: pinout and package, operating temperature range, tolerance or grade suffix, and the electrical characteristics the board actually depends on. A pin-compatible part with a different input offset voltage will pass a bench test and fail in the field.</p>
+
+<p style="margin-top:26px;padding-top:18px;border-top:1px solid #e3e3e0;font-size:14px;color:#444">We run these checks for customers every week at <a href="https://icdepo.com">icdepo.com</a>, sourcing obsolete and long-lead components for OEMs and repair businesses. If a line on your BOM has gone end-of-life and you need a second pair of eyes on the LTB quantity, that is the kind of question we answer.</p>
+
+</div></main>
+<footer><div class="wrap">Component Sourcing Notes &middot; Shenzhen Weimei World Electronics Co., Ltd.</div></footer>
+</body>
+</html>
